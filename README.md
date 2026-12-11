@@ -5,7 +5,7 @@ Open index.html in a browser, keeping workspace.js and samples beside it. No bui
 
 **Walkthrough.** Ask for the oil-filter price and inspect the line citation. Ask for November spend (SAR 12,650 initially). Simulate indexing INV-2026-1095 and ask again (SAR 24,150 with three source links). Ask whether expedited freight was approved: the supporting record is missing. Switch to procurement to inspect the agreement. Reset restores the initial records. Reload also resets the simulation.
 
-**What actually runs.** The browser filters fixtures, performs exact lookup and arithmetic, and opens original synthetic text files. Predefined questions illustrate retrieval. The index action simulates OCR, embedding and storage. A role selector demonstrates product behavior; every fixture ships publicly to the browser. The separate local OCR application can scan individual images and extract fields using Gemini. The working local Python app is included under Practical_session_01/.
+**What actually runs.** The browser filters fixtures, performs exact lookup and arithmetic, and opens original synthetic text files. Predefined questions illustrate retrieval. The index action simulates OCR, embedding and storage. A role selector demonstrates product behavior; every fixture ships publicly to the browser. The separate local OCR application can scan individual images and extract fields using Gemini. The working local Python app is included under app/.
 
 **Portfolio materials:** [Requirements and roadmap](docs/product.md), [architecture and governance](docs/architecture.md), [evaluation cases](docs/evaluation.csv). Primary measure: median time to a correct answer that a user verifies against a source. All commercial assumptions and pilot targets are hypotheses.
 
@@ -14,7 +14,7 @@ Open index.html in a browser, keeping workspace.js and samples beside it. No bui
 Extract the complete ZIP. From the repository root in PowerShell:
 
 ```powershell
-cd Practical_session_01
+cd app
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
