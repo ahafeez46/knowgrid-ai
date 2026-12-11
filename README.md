@@ -1,7 +1,10 @@
 # KnowGrid AI
-Connect your documents. Unlock your knowledge. An AI product management portfolio by Abdul Hafeez.
 
-Open index.html in a browser, keeping workspace.js and samples beside it. No build, account, database, package install, or key is required. To publish on GitHub Pages, put these files at the root of the knowgrid-ai repository and select that branch and root folder as the Pages source.
+[**Open interactive demo →**](https://ahafeez46.github.io/knowgrid-ai/)
+
+![KnowGrid AI answering an oil-filter price question with the invoice line citation](docs/demo-preview.png)
+
+An AI product management portfolio by Abdul Hafeez. Try the browser demo with synthetic invoices, or run the FastAPI invoice reader locally using the instructions below.
 
 **Walkthrough.** Ask for the oil-filter price and inspect the line citation. Ask for November spend (SAR 12,650 initially). Simulate indexing INV-2026-1095 and ask again (SAR 24,150 with three source links). Ask whether expedited freight was approved: the supporting record is missing. Switch to procurement to inspect the agreement. Reset restores the initial records. Reload also resets the simulation.
 
