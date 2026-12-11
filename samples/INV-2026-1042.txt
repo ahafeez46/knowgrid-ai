@@ -1,0 +1,7 @@
+SYNTHETIC PORTFOLIO SAMPLE | PAGE 1
+
+ABC Auto Parts
+Invoice INV-2026-1042 | 10 November 2026
+Line 1: Oil filters — 100 units × SAR 40 = SAR 4,000
+VAT: SAR 600
+Total: SAR 4,600

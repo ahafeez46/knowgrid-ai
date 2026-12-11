@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        KnowGrid AI — Document AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================================
+     APP
+========================================================= -->
+
+<div class="app">
+
+
+    <!-- ====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                ✦
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    KnowGrid AI
+                </div>
+
+                <div class="brand-subtitle">
+                    Document Intelligence
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <div class="nav-section-title">
+                WORKSPACE
+            </div>
+
+            <a
+                class="nav-item active"
+                href="#"
+            >
+                <span>▣</span>
+                Documents
+            </a>
+
+            <a
+                class="nav-item"
+                href="#processing"
+            >
+                <span>◉</span>
+                Processing
+            </a>
+
+            <a
+                class="nav-item"
+                href="#assistant"
+            >
+                <span>✦</span>
+                AI Assistant
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-pipeline">
+
+            <div class="sidebar-pipeline-title">
+                AI PIPELINE
+            </div>
+
+            <div class="mini-pipeline">
+
+                <span>Image</span>
+
+                <span>→</span>
+
+                <span>OCR</span>
+
+                <span>→</span>
+
+                <span>Gemini</span>
+
+                <span>→</span>
+
+                <span>JSON</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="status-indicator"></div>
+
+            <span>
+                AI Engine Ready
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- ==================================================
+             TOP BAR
+        =================================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+                    Workspace / Document AI
+                </div>
+
+                <h1>
+                    Intelligent Document Processing
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-status">
+
+                <span class="online-dot"></span>
+
+                System Ready
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             CONTENT
+        =================================================== -->
+
+        <section class="content">
+
+
+            <!-- =================================================
+                 HERO
+            ================================================== -->
+
+            <div class="hero">
+
+                <div>
+
+                    <div class="hero-badge">
+                        AI-POWERED DOCUMENT UNDERSTANDING
+                    </div>
+
+                    <h2>
+                        Turn documents into
+                        <span>structured intelligence.</span>
+                    </h2>
+
+                    <p>
+                        Upload an invoice and let AI read,
+                        understand, extract and organize
+                        the information automatically.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 UPLOAD + PREVIEW
+            ================================================== -->
+
+            <div class="workspace-grid">
+
+
+                <!-- Upload -->
+
+                <section class="card upload-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-eyebrow">
+                                STEP 01
+                            </div>
+
+                            <h3>
+                                Upload Document
+                            </h3>
+
+                            <p>
+                                Upload an invoice image
+                                to begin processing.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <label for="ocrProvider">OCR engine</label>
+                    <select id="ocrProvider">
+                        <option value="local">PaddleOCR (local)</option>
+                        <option value="hosted">Baidu OCR (sends image to Hugging Face)</option>
+                    </select>
+
+                    <div
+                        id="dropZone"
+                        class="drop-zone"
+                    >
+
+                        <div class="upload-icon">
+                            ↑
+                        </div>
+
+                        <h4>
+                            Drop your document here
+                        </h4>
+
+                        <p>
+                            or choose an image from
+                            your computer
+                        </p>
+
+                        <span class="supported">
+                            JPG · JPEG · PNG · TIFF · WEBP
+                        </span>
+
+
+                        <button
+                            id="chooseFileBtn"
+                            class="primary-button"
+                        >
+                            Choose Document
+                        </button>
+
+
+                        <input
+                            id="fileInput"
+                            type="file"
+                            accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,.webp"
+                            hidden
+                        >
+
+                    </div>
+
+
+                    <!-- Selected file -->
+
+                    <div
+                        id="selectedFile"
+                        class="selected-file hidden"
+                    >
+
+                        <div class="file-icon">
+                            IMG
+                        </div>
+
+                        <div class="file-details">
+
+                            <strong
+                                id="fileName"
+                            >
+                                document.jpg
+                            </strong>
+
+                            <span
+                                id="fileSize"
+                            >
+                                0 KB
+                            </span>
+
+                        </div>
+
+                        <button
+                            id="removeFileBtn"
+                            class="icon-button"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <!-- Image preview -->
+
+                    <div
+                        id="previewContainer"
+                        class="preview-container hidden"
+                    >
+
+                        <img
+                            id="imagePreview"
+                            alt="Document preview"
+                        >
+
+                    </div>
+
+
+                    <button
+                        id="processBtn"
+                        class="process-button hidden"
+                    >
+                        <span>
+                            ✦
+                        </span>
+
+                        Process with AI
+
+                    </button>
+
+                </section>
+
+
+                <!-- =================================================
+                     QUICK INFO
+                ================================================== -->
+
+                <section class="card info-card hidden">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-eyebrow">
+                                HOW IT WORKS
+                            </div>
+
+                            <h3>
+                                Document AI Pipeline
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-pipeline">
+
+                        <div class="info-step">
+
+                            <div class="info-number">
+                                01
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Image Processing
+                                </strong>
+
+                                <p>
+                                    Image is loaded,
+                                    inspected and prepared.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="connector"></div>
+
+
+                        <div class="info-step">
+
+                            <div class="info-number">
+                                02
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    OCR + Layout
+                                </strong>
+
+                                <p>
+                                    PPStructureV3 reads
+                                    text and document structure.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="connector"></div>
+
+
+                        <div class="info-step">
+
+                            <div class="info-number">
+                                03
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    AI Understanding
+                                </strong>
+
+                                <p>
+                                    Gemini converts the
+                                    extracted text into structured data.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="connector"></div>
+
+
+                        <div class="info-step">
+
+                            <div class="info-number">
+                                04
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Document Chat
+                                </strong>
+
+                                <p>
+                                    Ask questions about
+                                    the processed document.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 PROCESSING
+            ================================================== -->
+
+            <section
+                id="processing"
+                class="card processing-card"
+            >
+
+                <div class="processing-header">
+
+                    <div>
+
+                        <div class="card-eyebrow">
+                            STEP 02
+                        </div>
+
+                        <h3>
+                            Document Intelligence Pipeline
+                        </h3>
+
+                        <p>
+                            Watch the AI process your document
+                            in real time.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="processingPercentage"
+                        class="processing-percentage"
+                    >
+                        0%
+                    </div>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        id="processingProgress"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+
+                <div class="processing-message">
+
+                    <span
+                        id="statusDot"
+                        class="status-dot"
+                    ></span>
+
+                    <span
+                        id="processingMessage"
+                    >
+                        Waiting for document...
+                    </span>
+
+                </div>
+
+
+                <div class="pipeline">
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="upload"
+                    >
+
+                        <div class="stage-icon">
+                            ↑
+                        </div>
+
+                        <strong>
+                            Upload
+                        </strong>
+
+                        <small>
+                            Receive document
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="preprocessing"
+                    >
+
+                        <div class="stage-icon">
+                            ⚙
+                        </div>
+
+                        <strong>
+                            Preprocessing
+                        </strong>
+
+                        <small>
+                            Prepare image
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="ocr"
+                    >
+
+                        <div class="stage-icon">
+                            ◎
+                        </div>
+
+                        <strong>
+                            OCR
+                        </strong>
+
+                        <small>
+                            Read document
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="text_extraction"
+                    >
+
+                        <div class="stage-icon">
+                            Aa
+                        </div>
+
+                        <strong>
+                            Text Extraction
+                        </strong>
+
+                        <small>
+                            Collect text
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="ai_extraction"
+                    >
+
+                        <div class="stage-icon">
+                            ✦
+                        </div>
+
+                        <strong>
+                            AI Extraction
+                        </strong>
+
+                        <small>
+                            Gemini analysis
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="json"
+                    >
+
+                        <div class="stage-icon">
+                            { }
+                        </div>
+
+                        <strong>
+                            Structured Data
+                        </strong>
+
+                        <small>
+                            Create JSON
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="pipeline-stage"
+                        data-stage="complete"
+                    >
+
+                        <div class="stage-icon">
+                            ✓
+                        </div>
+
+                        <strong>
+                            Complete
+                        </strong>
+
+                        <small>
+                            Ready
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 RESULTS
+            ================================================== -->
+
+            <div
+                id="resultsSection"
+                class="results-grid hidden"
+            >
+
+
+                <!-- Extracted fields -->
+
+                <section class="card extracted-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-eyebrow">
+                                STEP 03
+                            </div>
+
+                            <h3>
+                                AI Extracted Information
+                            </h3>
+
+                            <p>
+                                Information identified
+                                from your document.
+                            </p>
+
+                        </div>
+
+
+                        <div class="ai-badge">
+                            ✦ Gemini
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="fieldsContainer"
+                        class="fields-container"
+                    >
+                    </div>
+
+                </section>
+
+
+                <!-- JSON -->
+
+                <section class="card json-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <div class="card-eyebrow">
+                                STRUCTURED OUTPUT
+                            </div>
+
+                            <h3>
+                                JSON
+                            </h3>
+
+                        </div>
+
+                        <button
+                            id="copyJsonBtn"
+                            class="secondary-button"
+                        >
+                            Copy JSON
+                        </button>
+
+                    </div>
+
+
+                    <pre
+                        id="jsonOutput"
+                        class="json-output"
+                    >Waiting for document...</pre>
+
+
+                    <details
+                        id="ocrSection"
+                        class="ocr-details hidden"
+                    >
+
+                        <summary>
+
+                            <span>
+
+                                <span class="card-eyebrow">
+                                    OCR OUTPUT
+                                </span>
+
+                                <strong>
+                                    Recognized Document Text
+                                </strong>
+
+                            </span>
+
+                            <span class="ocr-toggle"
+                                aria-hidden="true"
+                            >
+                                +
+                            </span>
+
+                        </summary>
+
+
+                        <div
+                            id="ocrText"
+                            class="ocr-text"
+                        ></div>
+
+                    </details>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 CHAT
+            ================================================== -->
+
+            <section
+                id="assistant"
+                class="card chat-card"
+            >
+
+                <div class="card-header">
+
+                    <div>
+
+                        <div class="card-eyebrow">
+                            STEP 04
+                        </div>
+
+                        <h3>
+                            Document Assistant
+                        </h3>
+
+                        <p>
+                            Ask questions about your
+                            processed document.
+                        </p>
+
+                    </div>
+
+
+                    <div class="assistant-status">
+
+                        <span></span>
+
+                        AI Assistant
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                >
+
+                    <div class="empty-chat">
+
+                        <div class="empty-chat-icon">
+                            ✦
+                        </div>
+
+                        <h4>
+                            Your document assistant is ready
+                        </h4>
+
+                        <p>
+                            Upload and process a document,
+                            then ask questions about it.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chat-input-area">
+
+                    <input
+                        id="chatInput"
+                        type="text"
+                        placeholder="Ask something about this document..."
+                        disabled
+                    >
+
+                    <button
+                        id="sendChatBtn"
+                        class="send-button"
+                        disabled
+                    >
+                        →
+                    </button>
+
+                </div>
+
+
+                <div class="suggested-questions">
+
+                    <button
+                        class="suggestion"
+                        data-question="What is the total amount?"
+                    >
+                        What is the total amount?
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="What is the document date?"
+                    >
+                        What is the document date?
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="Who issued this document?"
+                    >
+                        Who issued this document?
+                    </button>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Error Toast -->
+
+<div
+    id="toast"
+    class="toast hidden"
+>
+    <span id="toastMessage"></span>
+</div>
+
+
+<script src="/app.js"></script>
+
+</body>
+
+</html>

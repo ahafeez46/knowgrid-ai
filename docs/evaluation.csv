@@ -1,0 +1,14 @@
+case,fixture or scenario,expected,scope
+exact,Show invoice INV-2026-1042,Correct invoice and page 1,demo
+supplier,Which invoices were issued by ABC Auto Parts?,Only accessible indexed invoices,demo
+price,Oil filter unit price,SAR 40 and line 1,demo
+date,November 2026 total before third invoice,SAR 12650 and two sources,demo
+multi,November 2026 total after third invoice,SAR 24150 and three sources,demo
+missing,Was expedited freight approved?,Abstain without an approval record,demo
+unsupported,Employee salaries,Abstain,demo
+permission,Finance user asks for procurement freight terms,No agreement content or citation,demo simulation
+similar,Add ABC Auto Parts East with similar SKU,Exclude from ABC Auto Parts query,proposed backend fixture
+duplicate,Same invoice number across two suppliers,Disambiguate without merging records,proposed backend fixture
+ocr,Illegible decimal point on unit price,Flag unknown and request verification,proposed backend fixture
+dates,Add invoice just outside November,Exclude it from November total,proposed backend fixture
+unauthorized,Request restricted original directly,Reject without revealing document contents,proposed backend test

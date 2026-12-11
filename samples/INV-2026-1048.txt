@@ -1,0 +1,7 @@
+SYNTHETIC PORTFOLIO SAMPLE | PAGE 1
+
+ABC Auto Parts
+Invoice INV-2026-1048 | 15 November 2026
+Line 1: Brake pads — 100 units × SAR 70 = SAR 7,000
+VAT: SAR 1,050
+Total: SAR 8,050

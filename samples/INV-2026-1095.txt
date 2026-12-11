@@ -1,0 +1,7 @@
+SYNTHETIC PORTFOLIO SAMPLE | PAGE 1
+
+ABC Auto Parts
+Invoice INV-2026-1095 | 25 November 2026
+Line 1: Air filters — 200 units × SAR 50 = SAR 10,000
+VAT: SAR 1,500
+Total: SAR 11,500
